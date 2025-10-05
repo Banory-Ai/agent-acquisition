@@ -1,0 +1,37 @@
+version: "3.8"
+
+services:
+  orchestrator:
+    build: ./orchestrator
+    env_file: .env
+    depends_on:
+      - robots
+      - linkedin
+      - emailfinder
+      - mail
+      - fetch
+
+  robots:
+    build: ./bricks/robots
+    ports:
+      - "8001:80"
+
+  linkedin:
+    build: ./bricks/linkedin
+    ports:
+      - "8002:80"
+
+  emailfinder:
+    build: ./bricks/emailfinder
+    ports:
+      - "8003:80"
+
+  mail:
+    build: ./bricks/mail
+    ports:
+      - "8004:80"
+
+  fetch:
+    build: ./bricks/fetch
+    ports:
+      - "8005:80"
