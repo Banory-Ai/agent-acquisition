@@ -1,4 +1,3 @@
-﻿httpx==0.27
-python-dotenv==1.0
-# installe kimik depuis GitHub
-kimik @ git+https://github.com/kimik-io/kimik-python.git@v0.2.2
+﻿httpx
+python-dotenv
+openai

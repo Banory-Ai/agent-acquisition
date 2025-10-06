@@ -1,37 +1,45 @@
-version: "3.8"
-
 services:
-  orchestrator:
-    build: ./orchestrator
-    env_file: .env
-    depends_on:
-      - robots
-      - linkedin
-      - emailfinder
-      - mail
-      - fetch
-
+  # Brique pour lire les fichiers robots.txt (si nécessaire)
   robots:
     build: ./bricks/robots
     ports:
       - "8001:80"
 
+  # Brique qui contient la logique métier pour LinkedIn
   linkedin:
     build: ./bricks/linkedin
     ports:
       - "8002:80"
 
+  # Brique pour trouver des adresses email (via Hunter.io)
   emailfinder:
     build: ./bricks/emailfinder
     ports:
       - "8003:80"
 
+  # Brique pour envoyer des emails (via Plunk)
   mail:
     build: ./bricks/mail
     ports:
       - "8004:80"
 
-  fetch:
-    build: ./bricks/fetch
+  # NOTRE NOUVELLE BRIQUE NAVIGATEUR, PROPRE ET SÉPARÉE
+  # Son seul rôle est de piloter un navigateur distant via Hyperbrowser
+  browser:
+    build: ./bricks/browser
     ports:
       - "8005:80"
+
+  # Le Cerveau : il orchestre toutes les autres briques
+  orchestrator:
+    build: ./orchestrator
+    env_file: .env
+    volumes:
+      - ./out:/app/out
+    # S'assure que TOUTES les briques sont prêtes avant de démarrer
+    depends_on:
+      - robots
+      - linkedin
+      - emailfinder
+      - mail
+      - browser

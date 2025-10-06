@@ -1,0 +1,4 @@
+2025-10-05 13:51:57 - Orchestrator Brain (SIMULATOR ACTIVE) initialized.
+2025-10-05 13:51:57 - Step 1 -> Brain decides: Check robots.txt for 'aircall.io'
+2025-10-05 13:51:57 - Executing tool: robots with params: {'domain': 'aircall.io'}
+2025-10-05 13:51:57 - CRITICAL ERROR: Could not connect to service robots. Is it running? Error: [Errno 111] Connection refused
